@@ -1,0 +1,1139 @@
+
+> servigest-backend@1.0.0 pretest
+> npm run crear-base:test
+
+
+> servigest-backend@1.0.0 crear-base:test
+> cross-env NODE_ENV=test node scripts/crear_base.js
+
+La base de datos ya existe: servigest_test
+
+> servigest-backend@1.0.0 test
+> cross-env NODE_ENV=test node --test --test-concurrency=1 "tests/**/*.test.js"
+
+TAP version 13
+# Subtest: flujo 1: registro, aprobación, asignación, atención, resolución y cierre con trazabilidad completa
+ok 1 - flujo 1: registro, aprobación, asignación, atención, resolución y cierre con trazabilidad completa
+  ---
+  duration_ms: 286.477587
+  type: 'test'
+  ...
+# Subtest: flujo 2: el cliente consulta y da seguimiento, el técnico pide información y el cliente reabre
+ok 2 - flujo 2: el cliente consulta y da seguimiento, el técnico pide información y el cliente reabre
+  ---
+  duration_ms: 117.248895
+  type: 'test'
+  ...
+# Subtest: flujo 3: sesión completa con cierre, revocación del token y recuperación de contraseña
+ok 3 - flujo 3: sesión completa con cierre, revocación del token y recuperación de contraseña
+  ---
+  duration_ms: 24.683965
+  type: 'test'
+  ...
+# Subtest: el cliente adjunta una imagen y la descarga con su nombre original
+ok 4 - el cliente adjunta una imagen y la descarga con su nombre original
+  ---
+  duration_ms: 201.268993
+  type: 'test'
+  ...
+# Subtest: el tipo de archivo se valida por su contenido y no por su extensión
+ok 5 - el tipo de archivo se valida por su contenido y no por su extensión
+  ---
+  duration_ms: 34.602084
+  type: 'test'
+  ...
+# Subtest: el nombre del archivo se sanea y no permite rutas
+ok 6 - el nombre del archivo se sanea y no permite rutas
+  ---
+  duration_ms: 14.992066
+  type: 'test'
+  ...
+# Subtest: se rechaza una petición sin archivo, con campo incorrecto o demasiado grande
+ok 7 - se rechaza una petición sin archivo, con campo incorrecto o demasiado grande
+  ---
+  duration_ms: 35.571237
+  type: 'test'
+  ...
+# Subtest: se respeta el máximo de adjuntos por solicitud
+ok 8 - se respeta el máximo de adjuntos por solicitud
+  ---
+  duration_ms: 53.391384
+  type: 'test'
+  ...
+# Subtest: los adjuntos solo los ven quienes tienen acceso a la solicitud
+ok 9 - los adjuntos solo los ven quienes tienen acceso a la solicitud
+  ---
+  duration_ms: 44.676023
+  type: 'test'
+  ...
+# Subtest: el técnico asignado también adjunta evidencia y no se adjunta a solicitudes cerradas
+ok 10 - el técnico asignado también adjunta evidencia y no se adjunta a solicitudes cerradas
+  ---
+  duration_ms: 81.66069
+  type: 'test'
+  ...
+# Subtest: solo el administrador gestiona usuarios
+ok 11 - solo el administrador gestiona usuarios
+  ---
+  duration_ms: 222.254431
+  type: 'test'
+  ...
+# Subtest: el listado de usuarios filtra por rol y búsqueda
+ok 12 - el listado de usuarios filtra por rol y búsqueda
+  ---
+  duration_ms: 7.62614
+  type: 'test'
+  ...
+# Subtest: crear un usuario valida duplicidad de correo y política de contraseña
+ok 13 - crear un usuario valida duplicidad de correo y política de contraseña
+  ---
+  duration_ms: 16.015286
+  type: 'test'
+  ...
+# Subtest: el administrador no puede desactivarse ni eliminarse a sí mismo
+ok 14 - el administrador no puede desactivarse ni eliminarse a sí mismo
+  ---
+  duration_ms: 7.23116
+  type: 'test'
+  ...
+# Subtest: no se puede dejar al sistema sin administradores activos
+ok 15 - no se puede dejar al sistema sin administradores activos
+  ---
+  duration_ms: 21.428743
+  type: 'test'
+  ...
+# Subtest: eliminar un usuario con historial se rechaza y uno sin registros se elimina
+ok 16 - eliminar un usuario con historial se rechaza y uno sin registros se elimina
+  ---
+  duration_ms: 27.125209
+  type: 'test'
+  ...
+# Subtest: el administrador restablece la contraseña de un usuario
+ok 17 - el administrador restablece la contraseña de un usuario
+  ---
+  duration_ms: 14.819246
+  type: 'test'
+  ...
+# Subtest: registrar un cliente crea su usuario y su sede principal
+ok 18 - registrar un cliente crea su usuario y su sede principal
+  ---
+  duration_ms: 11.654141
+  type: 'test'
+  ...
+# Subtest: el cliente valida RUC, duplicidad y datos obligatorios
+ok 19 - el cliente valida RUC, duplicidad y datos obligatorios
+  ---
+  duration_ms: 17.940496
+  type: 'test'
+  ...
+# Subtest: no se puede eliminar un cliente con solicitudes ni desactivar uno con solicitudes abiertas
+ok 20 - no se puede eliminar un cliente con solicitudes ni desactivar uno con solicitudes abiertas
+  ---
+  duration_ms: 7.038008
+  type: 'test'
+  ...
+# Subtest: un cliente sin solicitudes se desactiva, se reactiva y se elimina
+ok 21 - un cliente sin solicitudes se desactiva, se reactiva y se elimina
+  ---
+  duration_ms: 19.354718
+  type: 'test'
+  ...
+# Subtest: las sedes se crean, actualizan y se protegen cuando tienen solicitudes
+ok 22 - las sedes se crean, actualizan y se protegen cuando tienen solicitudes
+  ---
+  duration_ms: 20.23404
+  type: 'test'
+  ...
+# Subtest: el cliente solo consulta las sedes de su propia organización
+ok 23 - el cliente solo consulta las sedes de su propia organización
+  ---
+  duration_ms: 8.576791
+  type: 'test'
+  ...
+# Subtest: el coordinador consulta clientes y técnicos pero no los modifica
+ok 24 - el coordinador consulta clientes y técnicos pero no los modifica
+  ---
+  duration_ms: 13.025589
+  type: 'test'
+  ...
+# Subtest: el listado de técnicos informa la carga actual y filtra
+ok 25 - el listado de técnicos informa la carga actual y filtra
+  ---
+  duration_ms: 6.815373
+  type: 'test'
+  ...
+# Subtest: registrar un técnico valida la especialidad y usa la carga por defecto
+ok 26 - registrar un técnico valida la especialidad y usa la carga por defecto
+  ---
+  duration_ms: 12.759908
+  type: 'test'
+  ...
+# Subtest: un técnico con solicitudes en curso no se desactiva, ni cambia de especialidad, ni baja su carga máxima por debajo de la actual
+ok 27 - un técnico con solicitudes en curso no se desactiva, ni cambia de especialidad, ni baja su carga máxima por debajo de la actual
+  ---
+  duration_ms: 14.782919
+  type: 'test'
+  ...
+# Subtest: un técnico con asignaciones registradas no se elimina pero uno nuevo sí
+ok 28 - un técnico con asignaciones registradas no se elimina pero uno nuevo sí
+  ---
+  duration_ms: 12.708389
+  type: 'test'
+  ...
+# Subtest: un técnico sin solicitudes se desactiva y deja de ser elegible
+ok 29 - un técnico sin solicitudes se desactiva y deja de ser elegible
+  ---
+  duration_ms: 34.809617
+  type: 'test'
+  ...
+# Subtest: el coordinador asigna un técnico y la solicitud pasa a asignada con historial
+ok 30 - el coordinador asigna un técnico y la solicitud pasa a asignada con historial
+  ---
+  duration_ms: 205.24356
+  type: 'test'
+  ...
+# Subtest: solo coordinador y administrador asignan
+ok 31 - solo coordinador y administrador asignan
+  ---
+  duration_ms: 49.22075
+  type: 'test'
+  ...
+# Subtest: la asignación exige técnico y justificación válidos
+ok 32 - la asignación exige técnico y justificación válidos
+  ---
+  duration_ms: 37.123314
+  type: 'test'
+  ...
+# Subtest: RN-05: se rechaza un técnico con especialidad distinta a la categoría
+ok 33 - RN-05: se rechaza un técnico con especialidad distinta a la categoría
+  ---
+  duration_ms: 28.116843
+  type: 'test'
+  ...
+# Subtest: RN-05: se rechaza un técnico no disponible
+ok 34 - RN-05: se rechaza un técnico no disponible
+  ---
+  duration_ms: 35.868442
+  type: 'test'
+  ...
+# Subtest: RN-05: se rechaza cuando el técnico alcanzó su carga máxima
+ok 35 - RN-05: se rechaza cuando el técnico alcanzó su carga máxima
+  ---
+  duration_ms: 67.103114
+  type: 'test'
+  ...
+# Subtest: RN-05 y RN-08: asignaciones simultáneas no superan la carga máxima del técnico
+ok 36 - RN-05 y RN-08: asignaciones simultáneas no superan la carga máxima del técnico
+  ---
+  duration_ms: 115.406266
+  type: 'test'
+  ...
+# Subtest: asignar dos veces a la vez la misma solicitud deja una sola asignación vigente
+ok 37 - asignar dos veces a la vez la misma solicitud deja una sola asignación vigente
+  ---
+  duration_ms: 36.438342
+  type: 'test'
+  ...
+# Subtest: la base de datos solo admite una asignación vigente por solicitud
+ok 38 - la base de datos solo admite una asignación vigente por solicitud
+  ---
+  duration_ms: 22.194943
+  type: 'test'
+  ...
+# Subtest: reasignar conserva el estado, desactiva la asignación anterior y registra el motivo
+ok 39 - reasignar conserva el estado, desactiva la asignación anterior y registra el motivo
+  ---
+  duration_ms: 67.588593
+  type: 'test'
+  ...
+# Subtest: no se asigna a solicitudes sin aprobar, resueltas, cerradas o canceladas
+ok 40 - no se asigna a solicitudes sin aprobar, resueltas, cerradas o canceladas
+  ---
+  duration_ms: 96.332176
+  type: 'test'
+  ...
+# Subtest: los técnicos elegibles se ordenan por menor carga e indican el técnico actual
+ok 41 - los técnicos elegibles se ordenan por menor carga e indican el técnico actual
+  ---
+  duration_ms: 31.313183
+  type: 'test'
+  ...
+# Subtest: reabrir una solicitud respeta la carga máxima del técnico asignado
+ok 42 - reabrir una solicitud respeta la carga máxima del técnico asignado
+  ---
+  duration_ms: 69.091988
+  type: 'test'
+  ...
+# Subtest: login correcto devuelve token, expiración y datos públicos del usuario
+ok 43 - login correcto devuelve token, expiración y datos públicos del usuario
+  ---
+  duration_ms: 185.307795
+  type: 'test'
+  ...
+# Subtest: el login de un técnico y de un cliente incluye sus identificadores
+ok 44 - el login de un técnico y de un cliente incluye sus identificadores
+  ---
+  duration_ms: 8.417874
+  type: 'test'
+  ...
+# Subtest: el correo no distingue mayúsculas
+ok 45 - el correo no distingue mayúsculas
+  ---
+  duration_ms: 3.928762
+  type: 'test'
+  ...
+# Subtest: credenciales incorrectas responden 401 con el mismo mensaje para usuario y contraseña
+ok 46 - credenciales incorrectas responden 401 con el mismo mensaje para usuario y contraseña
+  ---
+  duration_ms: 8.155555
+  type: 'test'
+  ...
+# Subtest: login con datos faltantes o mal formados responde 400 con detalles
+ok 47 - login con datos faltantes o mal formados responde 400 con detalles
+  ---
+  duration_ms: 7.919884
+  type: 'test'
+  ...
+# Subtest: una cuenta desactivada no puede iniciar sesión
+ok 48 - una cuenta desactivada no puede iniciar sesión
+  ---
+  duration_ms: 15.780324
+  type: 'test'
+  ...
+# Subtest: las rutas protegidas exigen un token válido
+ok 49 - las rutas protegidas exigen un token válido
+  ---
+  duration_ms: 3.052912
+  type: 'test'
+  ...
+# Subtest: un token firmado con otro secreto es rechazado
+ok 50 - un token firmado con otro secreto es rechazado
+  ---
+  duration_ms: 2.020712
+  type: 'test'
+  ...
+# Subtest: un ticket del canal en tiempo real no sirve como token de sesión
+ok 51 - un ticket del canal en tiempo real no sirve como token de sesión
+  ---
+  duration_ms: 6.421265
+  type: 'test'
+  ...
+# Subtest: cerrar sesión revoca el token aunque no haya expirado
+ok 52 - cerrar sesión revoca el token aunque no haya expirado
+  ---
+  duration_ms: 10.304278
+  type: 'test'
+  ...
+# Subtest: el perfil devuelve al usuario autenticado y permite cambiar el nombre
+ok 53 - el perfil devuelve al usuario autenticado y permite cambiar el nombre
+  ---
+  duration_ms: 12.132489
+  type: 'test'
+  ...
+# Subtest: cambiar la contraseña exige la actual y cumplir la política
+ok 54 - cambiar la contraseña exige la actual y cumplir la política
+  ---
+  duration_ms: 28.750554
+  type: 'test'
+  ...
+# Subtest: el restablecimiento genera un token de un solo uso y expira
+ok 55 - el restablecimiento genera un token de un solo uso y expira
+  ---
+  duration_ms: 25.39393
+  type: 'test'
+  ...
+# Subtest: un nuevo pedido de recuperación invalida el anterior
+ok 56 - un nuevo pedido de recuperación invalida el anterior
+  ---
+  duration_ms: 12.206973
+  type: 'test'
+  ...
+# Subtest: un token de recuperación vencido no se acepta
+ok 57 - un token de recuperación vencido no se acepta
+  ---
+  duration_ms: 9.670797
+  type: 'test'
+  ...
+# Subtest: todos los roles consultan los catálogos pero solo el administrador los modifica
+ok 58 - todos los roles consultan los catálogos pero solo el administrador los modifica
+  ---
+  duration_ms: 248.670086
+  type: 'test'
+  ...
+# Subtest: los estados del ciclo de vida son los ocho exigidos
+ok 59 - los estados del ciclo de vida son los ocho exigidos
+  ---
+  duration_ms: 4.580795
+  type: 'test'
+  ...
+# Subtest: especialidades: crear, duplicar, actualizar y consultar
+ok 60 - especialidades: crear, duplicar, actualizar y consultar
+  ---
+  duration_ms: 20.370348
+  type: 'test'
+  ...
+# Subtest: no se elimina ni desactiva una especialidad con categorías o técnicos asociados
+ok 61 - no se elimina ni desactiva una especialidad con categorías o técnicos asociados
+  ---
+  duration_ms: 5.203758
+  type: 'test'
+  ...
+# Subtest: una especialidad sin uso se desactiva y deja de aceptarse en técnicos y categorías
+ok 62 - una especialidad sin uso se desactiva y deja de aceptarse en técnicos y categorías
+  ---
+  duration_ms: 20.238504
+  type: 'test'
+  ...
+# Subtest: categorías: crear con especialidad vigente, filtrar y proteger duplicados
+ok 63 - categorías: crear con especialidad vigente, filtrar y proteger duplicados
+  ---
+  duration_ms: 17.888736
+  type: 'test'
+  ...
+# Subtest: una categoría con solicitudes no se elimina y una desactivada no admite solicitudes nuevas
+ok 64 - una categoría con solicitudes no se elimina y una desactivada no admite solicitudes nuevas
+  ---
+  duration_ms: 12.093081
+  type: 'test'
+  ...
+# Subtest: una categoría recién creada sin uso se elimina
+ok 65 - una categoría recién creada sin uso se elimina
+  ---
+  duration_ms: 5.340936
+  type: 'test'
+  ...
+# Subtest: prioridades: el plazo parametrizado cambia la fecha límite de solicitudes nuevas
+ok 66 - prioridades: el plazo parametrizado cambia la fecha límite de solicitudes nuevas
+  ---
+  duration_ms: 38.108721
+  type: 'test'
+  ...
+# Subtest: una prioridad en uso no se elimina y una desactivada no se acepta
+ok 67 - una prioridad en uso no se elimina y una desactivada no se acepta
+  ---
+  duration_ms: 16.12144
+  type: 'test'
+  ...
+# Subtest: parámetros operativos: se listan solo para personal interno y se validan al actualizar
+ok 68 - parámetros operativos: se listan solo para personal interno y se validan al actualizar
+  ---
+  duration_ms: 20.22017
+  type: 'test'
+  ...
+# Subtest: cambiar el parámetro de alerta modifica qué solicitudes están próximas a vencer
+ok 69 - cambiar el parámetro de alerta modifica qué solicitudes están próximas a vencer
+  ---
+  duration_ms: 24.049507
+  type: 'test'
+  ...
+# Subtest: el dashboard devuelve todos los indicadores exigidos
+ok 70 - el dashboard devuelve todos los indicadores exigidos
+  ---
+  duration_ms: 234.071116
+  type: 'test'
+  ...
+# Subtest: los indicadores coinciden con los datos persistidos
+ok 71 - los indicadores coinciden con los datos persistidos
+  ---
+  duration_ms: 16.529006
+  type: 'test'
+  ...
+# Subtest: los vencimientos reflejan el estado actual y la lista está ordenada por fecha límite
+ok 72 - los vencimientos reflejan el estado actual y la lista está ordenada por fecha límite
+  ---
+  duration_ms: 27.427103
+  type: 'test'
+  ...
+# Subtest: la carga por técnico usa las asignaciones vigentes en estados activos
+ok 73 - la carga por técnico usa las asignaciones vigentes en estados activos
+  ---
+  duration_ms: 99.432567
+  type: 'test'
+  ...
+# Subtest: los filtros por prioridad, categoría, cliente y técnico acotan los resultados
+ok 74 - los filtros por prioridad, categoría, cliente y técnico acotan los resultados
+  ---
+  duration_ms: 46.364316
+  type: 'test'
+  ...
+# Subtest: el rango de fechas limita las solicitudes y la evolución cubre todo el periodo
+ok 75 - el rango de fechas limita las solicitudes y la evolución cubre todo el periodo
+  ---
+  duration_ms: 33.463783
+  type: 'test'
+  ...
+# Subtest: el dashboard cambia según el rol: el cliente ve lo suyo y el técnico lo asignado
+ok 76 - el dashboard cambia según el rol: el cliente ve lo suyo y el técnico lo asignado
+  ---
+  duration_ms: 23.886155
+  type: 'test'
+  ...
+# Subtest: los parámetros inválidos del dashboard responden 400
+ok 77 - los parámetros inválidos del dashboard responden 400
+  ---
+  duration_ms: 13.178859
+  type: 'test'
+  ...
+# Subtest: el reporte CSV solo lo descarga el personal interno y neutraliza fórmulas
+ok 78 - el reporte CSV solo lo descarga el personal interno y neutraliza fórmulas
+  ---
+  duration_ms: 17.342935
+  type: 'test'
+  ...
+# Subtest: tras superar el límite de intentos el login responde 429
+ok 79 - tras superar el límite de intentos el login responde 429
+  ---
+  duration_ms: 41.33759
+  type: 'test'
+  ...
+# Subtest: el registro de una solicitud notifica al personal interno y confirma al cliente
+ok 80 - el registro de una solicitud notifica al personal interno y confirma al cliente
+  ---
+  duration_ms: 191.571315
+  type: 'test'
+  ...
+# Subtest: quien ejecuta la acción no se notifica a sí mismo y los demás sí
+ok 81 - quien ejecuta la acción no se notifica a sí mismo y los demás sí
+  ---
+  duration_ms: 37.366452
+  type: 'test'
+  ...
+# Subtest: asignar notifica al técnico, al cliente y a los internos; reasignar avisa también al anterior
+ok 82 - asignar notifica al técnico, al cliente y a los internos; reasignar avisa también al anterior
+  ---
+  duration_ms: 57.498477
+  type: 'test'
+  ...
+# Subtest: pedir información, resolver y cerrar generan los tipos de notificación correspondientes
+ok 83 - pedir información, resolver y cerrar generan los tipos de notificación correspondientes
+  ---
+  duration_ms: 66.84276
+  type: 'test'
+  ...
+# Subtest: las notificaciones se paginan, se filtran por lectura y solo las ve su dueño
+ok 84 - las notificaciones se paginan, se filtran por lectura y solo las ve su dueño
+  ---
+  duration_ms: 15.617215
+  type: 'test'
+  ...
+# Subtest: marcar una notificación como leída reduce el contador y marcar todas lo deja en cero
+ok 85 - marcar una notificación como leída reduce el contador y marcar todas lo deja en cero
+  ---
+  duration_ms: 15.899907
+  type: 'test'
+  ...
+# Subtest: el canal en tiempo real exige un ticket válido
+ok 86 - el canal en tiempo real exige un ticket válido
+  ---
+  duration_ms: 17.751342
+  type: 'test'
+  ...
+# Subtest: SSE: el cliente recibe sin recargar la notificación cuando el coordinador aprueba su solicitud
+ok 87 - SSE: el cliente recibe sin recargar la notificación cuando el coordinador aprueba su solicitud
+  ---
+  duration_ms: 83.67647
+  type: 'test'
+  ...
+# Subtest: SSE: cada usuario recibe únicamente sus propios eventos
+ok 88 - SSE: cada usuario recibe únicamente sus propios eventos
+  ---
+  duration_ms: 204.247677
+  type: 'test'
+  ...
+# Subtest: un usuario con varias pestañas recibe el evento en todas
+ok 89 - un usuario con varias pestañas recibe el evento en todas
+  ---
+  duration_ms: 26.167034
+  type: 'test'
+  ...
+# Subtest: el revisor de vencimientos avisa una sola vez de las solicitudes próximas a vencer o vencidas
+ok 90 - el revisor de vencimientos avisa una sola vez de las solicitudes próximas a vencer o vencidas
+  ---
+  duration_ms: 24.170787
+  type: 'test'
+  ...
+# Subtest: la especificación OpenAPI es válida y cubre los contratos mínimos del enunciado
+ok 91 - la especificación OpenAPI es válida y cubre los contratos mínimos del enunciado
+  ---
+  duration_ms: 289.223636
+  type: 'test'
+  ...
+# Subtest: cada operación protegida documenta seguridad, respuestas de error y al menos una respuesta exitosa
+ok 92 - cada operación protegida documenta seguridad, respuestas de error y al menos una respuesta exitosa
+  ---
+  duration_ms: 0.762498
+  type: 'test'
+  ...
+# Subtest: los ejemplos JSON del contrato de solicitudes están documentados
+ok 93 - los ejemplos JSON del contrato de solicitudes están documentados
+  ---
+  duration_ms: 0.124617
+  type: 'test'
+  ...
+# Subtest: la especificación y la interfaz de Swagger se sirven desde la API
+ok 94 - la especificación y la interfaz de Swagger se sirven desde la API
+  ---
+  duration_ms: 20.82242
+  type: 'test'
+  ...
+# Subtest: toda ruta documentada existe en el servidor
+ok 95 - toda ruta documentada existe en el servidor
+  ---
+  duration_ms: 247.677619
+  type: 'test'
+  ...
+# Subtest: las respuestas reales cumplen la forma de error documentada
+ok 96 - las respuestas reales cumplen la forma de error documentada
+  ---
+  duration_ms: 10.836118
+  type: 'test'
+  ...
+# Subtest: las cabeceras de seguridad están presentes y no se revela el framework
+ok 97 - las cabeceras de seguridad están presentes y no se revela el framework
+  ---
+  duration_ms: 229.613763
+  type: 'test'
+  ...
+# Subtest: las rutas inexistentes responden 404 en formato JSON uniforme
+ok 98 - las rutas inexistentes responden 404 en formato JSON uniforme
+  ---
+  duration_ms: 7.542094
+  type: 'test'
+  ...
+# Subtest: un JSON mal formado o demasiado grande se rechaza con mensajes seguros
+ok 99 - un JSON mal formado o demasiado grande se rechaza con mensajes seguros
+  ---
+  duration_ms: 13.020814
+  type: 'test'
+  ...
+# Subtest: CORS solo permite el origen configurado
+ok 100 - CORS solo permite el origen configurado
+  ---
+  duration_ms: 6.057116
+  type: 'test'
+  ...
+# Subtest: ninguna respuesta expone hashes de contraseña ni datos internos
+ok 101 - ninguna respuesta expone hashes de contraseña ni datos internos
+  ---
+  duration_ms: 105.362523
+  type: 'test'
+  ...
+# Subtest: los campos no permitidos del cuerpo se ignoran y no alteran datos protegidos
+ok 102 - los campos no permitidos del cuerpo se ignoran y no alteran datos protegidos
+  ---
+  duration_ms: 22.576004
+  type: 'test'
+  ...
+# Subtest: las entradas con SQL o HTML se almacenan como texto y se devuelven escapadas por JSON
+ok 103 - las entradas con SQL o HTML se almacenan como texto y se devuelven escapadas por JSON
+  ---
+  duration_ms: 42.122044
+  type: 'test'
+  ...
+# Subtest: los identificadores con formato inválido responden 400 en todos los recursos
+ok 104 - los identificadores con formato inválido responden 400 en todos los recursos
+  ---
+  duration_ms: 40.670167
+  type: 'test'
+  ...
+# Subtest: matriz de autorización por rol: sin sesión 401, rol no permitido 403, rol permitido nunca 401 ni 403 por rol
+ok 105 - matriz de autorización por rol: sin sesión 401, rol no permitido 403, rol permitido nunca 401 ni 403 por rol
+  ---
+  duration_ms: 365.671733
+  type: 'test'
+  ...
+# Subtest: los datos de un cliente nunca aparecen en las respuestas de otro cliente
+ok 106 - los datos de un cliente nunca aparecen en las respuestas de otro cliente
+  ---
+  duration_ms: 56.536853
+  type: 'test'
+  ...
+# Subtest: el cliente registra una solicitud con código único, estado inicial y fecha límite calculada
+ok 107 - el cliente registra una solicitud con código único, estado inicial y fecha límite calculada
+  ---
+  duration_ms: 230.092047
+  type: 'test'
+  ...
+# Subtest: el registro genera la primera entrada del historial
+ok 108 - el registro genera la primera entrada del historial
+  ---
+  duration_ms: 28.277324
+  type: 'test'
+  ...
+# Subtest: el registro valida todos los campos y devuelve el detalle por campo
+ok 109 - el registro valida todos los campos y devuelve el detalle por campo
+  ---
+  duration_ms: 31.309851
+  type: 'test'
+  ...
+# Subtest: el registro rechaza referencias inexistentes o que pertenecen a otro cliente
+ok 110 - el registro rechaza referencias inexistentes o que pertenecen a otro cliente
+  ---
+  duration_ms: 12.753511
+  type: 'test'
+  ...
+# Subtest: un cliente no puede registrar en nombre de otro cliente
+ok 111 - un cliente no puede registrar en nombre de otro cliente
+  ---
+  duration_ms: 11.7029
+  type: 'test'
+  ...
+# Subtest: el administrador registra en nombre de un cliente y debe indicarlo
+ok 112 - el administrador registra en nombre de un cliente y debe indicarlo
+  ---
+  duration_ms: 17.363934
+  type: 'test'
+  ...
+# Subtest: coordinadores y técnicos no registran solicitudes
+ok 113 - coordinadores y técnicos no registran solicitudes
+  ---
+  duration_ms: 15.579343
+  type: 'test'
+  ...
+# Subtest: RN-03: el cliente solo ve y consulta las solicitudes de su organización
+ok 114 - RN-03: el cliente solo ve y consulta las solicitudes de su organización
+  ---
+  duration_ms: 91.339857
+  type: 'test'
+  ...
+# Subtest: RN-02: el técnico solo ve las solicitudes asignadas a su cargo
+ok 115 - RN-02: el técnico solo ve las solicitudes asignadas a su cargo
+  ---
+  duration_ms: 42.827705
+  type: 'test'
+  ...
+# Subtest: el listado se pagina y reporta el total
+ok 116 - el listado se pagina y reporta el total
+  ---
+  duration_ms: 38.160224
+  type: 'test'
+  ...
+# Subtest: el listado filtra por estado, prioridad, categoría, cliente, técnico y búsqueda
+ok 117 - el listado filtra por estado, prioridad, categoría, cliente, técnico y búsqueda
+  ---
+  duration_ms: 79.378833
+  type: 'test'
+  ...
+# Subtest: el listado filtra por rango de fechas y por situación del plazo
+ok 118 - el listado filtra por rango de fechas y por situación del plazo
+  ---
+  duration_ms: 53.986005
+  type: 'test'
+  ...
+# Subtest: el listado ordena por fecha límite y por prioridad
+ok 119 - el listado ordena por fecha límite y por prioridad
+  ---
+  duration_ms: 28.026152
+  type: 'test'
+  ...
+# Subtest: los filtros inválidos responden 400 y no rompen la consulta
+ok 120 - los filtros inválidos responden 400 y no rompen la consulta
+  ---
+  duration_ms: 25.129874
+  type: 'test'
+  ...
+# Subtest: la búsqueda trata el texto como dato y no como SQL ni como comodín
+ok 121 - la búsqueda trata el texto como dato y no como SQL ni como comodín
+  ---
+  duration_ms: 84.358186
+  type: 'test'
+  ...
+# Subtest: el detalle incluye plazo, acciones permitidas según el rol y si puede asignarse
+ok 122 - el detalle incluye plazo, acciones permitidas según el rol y si puede asignarse
+  ---
+  duration_ms: 26.932831
+  type: 'test'
+  ...
+# Subtest: el ciclo completo cambia de estado y deja el historial en orden con usuario y fecha
+ok 123 - el ciclo completo cambia de estado y deja el historial en orden con usuario y fecha
+  ---
+  duration_ms: 61.681528
+  type: 'test'
+  ...
+# Subtest: las transiciones no permitidas responden 409 y no modifican la solicitud
+ok 124 - las transiciones no permitidas responden 409 y no modifican la solicitud
+  ---
+  duration_ms: 48.168746
+  type: 'test'
+  ...
+# Subtest: el cambio de estado valida el cuerpo y la existencia de la solicitud
+ok 125 - el cambio de estado valida el cuerpo y la existencia de la solicitud
+  ---
+  duration_ms: 10.155499
+  type: 'test'
+  ...
+# Subtest: RN-01: no se resuelve ni se cierra sin resolución documentada
+ok 126 - RN-01: no se resuelve ni se cierra sin resolución documentada
+  ---
+  duration_ms: 45.347588
+  type: 'test'
+  ...
+# Subtest: RN-01: la base de datos también impide resolver o cerrar sin resolución
+ok 127 - RN-01: la base de datos también impide resolver o cerrar sin resolución
+  ---
+  duration_ms: 18.217902
+  type: 'test'
+  ...
+# Subtest: cancelar, pedir información y reabrir exigen un comentario
+ok 128 - cancelar, pedir información y reabrir exigen un comentario
+  ---
+  duration_ms: 47.48117
+  type: 'test'
+  ...
+# Subtest: RN-02: un técnico no puede modificar solicitudes que no tiene asignadas
+ok 129 - RN-02: un técnico no puede modificar solicitudes que no tiene asignadas
+  ---
+  duration_ms: 34.574652
+  type: 'test'
+  ...
+# Subtest: un técnico no aprueba, no cancela y un cliente no avanza la atención
+ok 130 - un técnico no aprueba, no cancela y un cliente no avanza la atención
+  ---
+  duration_ms: 46.03038
+  type: 'test'
+  ...
+# Subtest: el cliente cancela su solicitud registrada con comentario y queda en estado final
+ok 131 - el cliente cancela su solicitud registrada con comentario y queda en estado final
+  ---
+  duration_ms: 23.146854
+  type: 'test'
+  ...
+# Subtest: RN-04: una solicitud cerrada no retrocede, solo se reabre con autorización y motivo
+ok 132 - RN-04: una solicitud cerrada no retrocede, solo se reabre con autorización y motivo
+  ---
+  duration_ms: 98.259274
+  type: 'test'
+  ...
+# Subtest: RN-04: la base de datos impide retroceder una solicitud cerrada
+ok 133 - RN-04: la base de datos impide retroceder una solicitud cerrada
+  ---
+  duration_ms: 36.955969
+  type: 'test'
+  ...
+# Subtest: el cliente no conforme devuelve una solicitud resuelta a en proceso con motivo
+ok 134 - el cliente no conforme devuelve una solicitud resuelta a en proceso con motivo
+  ---
+  duration_ms: 50.246211
+  type: 'test'
+  ...
+# Subtest: RN-07: el historial es inalterable también a nivel de base de datos
+ok 135 - RN-07: el historial es inalterable también a nivel de base de datos
+  ---
+  duration_ms: 16.706793
+  type: 'test'
+  ...
+# Subtest: RN-08: un cambio de estado fallido no deja historial ni notificaciones a medias
+ok 136 - RN-08: un cambio de estado fallido no deja historial ni notificaciones a medias
+  ---
+  duration_ms: 13.887762
+  type: 'test'
+  ...
+# Subtest: RN-08: dos cambios simultáneos sobre la misma solicitud producen exactamente un resultado
+ok 137 - RN-08: dos cambios simultáneos sobre la misma solicitud producen exactamente un resultado
+  ---
+  duration_ms: 33.749973
+  type: 'test'
+  ...
+# Subtest: los comentarios permiten al cliente responder una solicitud de información
+ok 138 - los comentarios permiten al cliente responder una solicitud de información
+  ---
+  duration_ms: 49.718449
+  type: 'test'
+  ...
+# Subtest: no se comenta en solicitudes cerradas o canceladas
+ok 139 - no se comenta en solicitudes cerradas o canceladas
+  ---
+  duration_ms: 35.968728
+  type: 'test'
+  ...
+# Subtest: RN-04: una solicitud cerrada solo puede volver a en proceso
+ok 140 - RN-04: una solicitud cerrada solo puede volver a en proceso
+  ---
+  duration_ms: 0.600407
+  type: 'test'
+  ...
+# Subtest: RN-04: la reapertura solo la autorizan coordinador y administrador
+ok 141 - RN-04: la reapertura solo la autorizan coordinador y administrador
+  ---
+  duration_ms: 0.966409
+  type: 'test'
+  ...
+# Subtest: una solicitud cancelada es un estado final sin salidas
+ok 142 - una solicitud cancelada es un estado final sin salidas
+  ---
+  duration_ms: 0.104079
+  type: 'test'
+  ...
+# Subtest: no se permite saltar etapas del ciclo de vida
+ok 143 - no se permite saltar etapas del ciclo de vida
+  ---
+  duration_ms: 0.068221
+  type: 'test'
+  ...
+# Subtest: RN-02: solo el técnico avanza la atención y el cliente no
+ok 144 - RN-02: solo el técnico avanza la atención y el cliente no
+  ---
+  duration_ms: 0.106569
+  type: 'test'
+  ...
+# Subtest: el cliente solo cancela una solicitud registrada y cierra una resuelta
+ok 145 - el cliente solo cancela una solicitud registrada y cierra una resuelta
+  ---
+  duration_ms: 0.103879
+  type: 'test'
+  ...
+# Subtest: el administrador hereda las acciones del coordinador
+ok 146 - el administrador hereda las acciones del coordinador
+  ---
+  duration_ms: 0.090835
+  type: 'test'
+  ...
+# Subtest: el estado asignada nunca se ofrece como acción directa
+ok 147 - el estado asignada nunca se ofrece como acción directa
+  ---
+  duration_ms: 0.476561
+  type: 'test'
+  ...
+# Subtest: RN-01: resolver exige resolución documentada
+ok 148 - RN-01: resolver exige resolución documentada
+  ---
+  duration_ms: 0.158979
+  type: 'test'
+  ...
+# Subtest: cancelar, pedir información y reabrir exigen comentario
+ok 149 - cancelar, pedir información y reabrir exigen comentario
+  ---
+  duration_ms: 0.241566
+  type: 'test'
+  ...
+# Subtest: volver a en proceso desde resuelta o cerrada reingresa a la carga del técnico
+ok 150 - volver a en proceso desde resuelta o cerrada reingresa a la carga del técnico
+  ---
+  duration_ms: 0.093208
+  type: 'test'
+  ...
+# Subtest: cada transición se asocia con un tipo de notificación
+ok 151 - cada transición se asocia con un tipo de notificación
+  ---
+  duration_ms: 0.059307
+  type: 'test'
+  ...
+# Subtest: RN-06: la fecha límite suma las horas de la prioridad al registro
+ok 152 - RN-06: la fecha límite suma las horas de la prioridad al registro
+  ---
+  duration_ms: 0.697999
+  type: 'test'
+  ...
+# Subtest: RN-06: una solicitud abierta dentro del plazo está en plazo
+ok 153 - RN-06: una solicitud abierta dentro del plazo está en plazo
+  ---
+  duration_ms: 0.180421
+  type: 'test'
+  ...
+# Subtest: RN-06: se marca próxima a vencer dentro de la ventana de alerta
+ok 154 - RN-06: se marca próxima a vencer dentro de la ventana de alerta
+  ---
+  duration_ms: 0.066591
+  type: 'test'
+  ...
+# Subtest: RN-06: el límite exacto de la ventana cuenta como próxima a vencer
+ok 155 - RN-06: el límite exacto de la ventana cuenta como próxima a vencer
+  ---
+  duration_ms: 0.114792
+  type: 'test'
+  ...
+# Subtest: RN-06: pasada la fecha límite sin resolver queda vencida
+ok 156 - RN-06: pasada la fecha límite sin resolver queda vencida
+  ---
+  duration_ms: 0.068266
+  type: 'test'
+  ...
+# Subtest: RN-06: el cumplimiento depende de cuándo se resolvió, no de cuándo se consulta
+ok 157 - RN-06: el cumplimiento depende de cuándo se resolvió, no de cuándo se consulta
+  ---
+  duration_ms: 0.083746
+  type: 'test'
+  ...
+# Subtest: RN-06: las solicitudes canceladas no tienen plazo aplicable
+ok 158 - RN-06: las solicitudes canceladas no tienen plazo aplicable
+  ---
+  duration_ms: 0.053894
+  type: 'test'
+  ...
+# Subtest: las horas restantes pueden ser negativas cuando el plazo ya venció
+ok 159 - las horas restantes pueden ser negativas cuando el plazo ya venció
+  ---
+  duration_ms: 0.075361
+  type: 'test'
+  ...
+# Subtest: describirPlazo no informa horas restantes si ya fue resuelta
+ok 160 - describirPlazo no informa horas restantes si ya fue resuelta
+  ---
+  duration_ms: 0.258226
+  type: 'test'
+  ...
+# Subtest: RN-05: se acepta un técnico activo, disponible, con la especialidad y cupo
+ok 161 - RN-05: se acepta un técnico activo, disponible, con la especialidad y cupo
+  ---
+  duration_ms: 0.890737
+  type: 'test'
+  ...
+# Subtest: RN-05: se rechaza una especialidad distinta a la de la categoría
+ok 162 - RN-05: se rechaza una especialidad distinta a la de la categoría
+  ---
+  duration_ms: 0.786776
+  type: 'test'
+  ...
+# Subtest: RN-05: se rechaza a un técnico no disponible
+ok 163 - RN-05: se rechaza a un técnico no disponible
+  ---
+  duration_ms: 0.103112
+  type: 'test'
+  ...
+# Subtest: RN-05: se rechaza a un técnico inactivo
+ok 164 - RN-05: se rechaza a un técnico inactivo
+  ---
+  duration_ms: 0.090077
+  type: 'test'
+  ...
+# Subtest: RN-05: se rechaza cuando alcanzó su carga máxima
+ok 165 - RN-05: se rechaza cuando alcanzó su carga máxima
+  ---
+  duration_ms: 0.175055
+  type: 'test'
+  ...
+# Subtest: RN-05: con una unidad menos que el máximo todavía hay cupo
+ok 166 - RN-05: con una unidad menos que el máximo todavía hay cupo
+  ---
+  duration_ms: 0.063505
+  type: 'test'
+  ...
+# Subtest: RN-05: reasignar al mismo técnico es un conflicto
+ok 167 - RN-05: reasignar al mismo técnico es un conflicto
+  ---
+  duration_ms: 0.086693
+  type: 'test'
+  ...
+# Subtest: RN-03: un cliente solo consulta las solicitudes de su organización
+ok 168 - RN-03: un cliente solo consulta las solicitudes de su organización
+  ---
+  duration_ms: 0.11818
+  type: 'test'
+  ...
+# Subtest: RN-02: un técnico solo accede a las solicitudes asignadas a su cargo
+ok 169 - RN-02: un técnico solo accede a las solicitudes asignadas a su cargo
+  ---
+  duration_ms: 0.167808
+  type: 'test'
+  ...
+# Subtest: el personal interno consulta todas las solicitudes
+ok 170 - el personal interno consulta todas las solicitudes
+  ---
+  duration_ms: 0.191259
+  type: 'test'
+  ...
+# Subtest: validarId acepta enteros positivos y rechaza el resto
+ok 171 - validarId acepta enteros positivos y rechaza el resto
+  ---
+  duration_ms: 0.717716
+  type: 'test'
+  ...
+# Subtest: la contraseña exige longitud, mayúscula, minúscula y número
+ok 172 - la contraseña exige longitud, mayúscula, minúscula y número
+  ---
+  duration_ms: 0.198423
+  type: 'test'
+  ...
+# Subtest: el RUC debe tener exactamente 13 dígitos
+ok 173 - el RUC debe tener exactamente 13 dígitos
+  ---
+  duration_ms: 0.1282
+  type: 'test'
+  ...
+# Subtest: el correo se valida y se normaliza a minúsculas
+ok 174 - el correo se valida y se normaliza a minúsculas
+  ---
+  duration_ms: 0.115384
+  type: 'test'
+  ...
+# Subtest: texto recorta espacios y respeta mínimo y máximo
+ok 175 - texto recorta espacios y respeta mínimo y máximo
+  ---
+  duration_ms: 0.115149
+  type: 'test'
+  ...
+# Subtest: entero rechaza decimales, cadenas y valores fuera de rango
+ok 176 - entero rechaza decimales, cadenas y valores fuera de rango
+  ---
+  duration_ms: 0.079592
+  type: 'test'
+  ...
+# Subtest: cerrar lanza un 400 con el detalle de todos los campos inválidos
+ok 177 - cerrar lanza un 400 con el detalle de todos los campos inválidos
+  ---
+  duration_ms: 0.149473
+  type: 'test'
+  ...
+# Subtest: la paginación usa valores por defecto y limita el tamaño de página
+ok 178 - la paginación usa valores por defecto y limita el tamaño de página
+  ---
+  duration_ms: 0.493418
+  type: 'test'
+  ...
+# Subtest: las fechas de consulta se interpretan en la zona horaria de Guayaquil
+ok 179 - las fechas de consulta se interpretan en la zona horaria de Guayaquil
+  ---
+  duration_ms: 0.295379
+  type: 'test'
+  ...
+# Subtest: la solicitud nueva exige descripción de al menos 10 caracteres
+ok 180 - la solicitud nueva exige descripción de al menos 10 caracteres
+  ---
+  duration_ms: 0.31591
+  type: 'test'
+  ...
+# Subtest: el cambio de estado solo acepta estados del catálogo
+ok 181 - el cambio de estado solo acepta estados del catálogo
+  ---
+  duration_ms: 0.139011
+  type: 'test'
+  ...
+# Subtest: el dashboard usa los últimos 30 días y limita rangos excesivos
+ok 182 - el dashboard usa los últimos 30 días y limita rangos excesivos
+  ---
+  duration_ms: 0.3418
+  type: 'test'
+  ...
+# Subtest: las contraseñas se guardan con hash y se comparan sin exponer el texto
+ok 183 - las contraseñas se guardan con hash y se comparan sin exponer el texto
+  ---
+  duration_ms: 10.335147
+  type: 'test'
+  ...
+# Subtest: el token de sesión lleva el usuario y no sirve como ticket del canal
+ok 184 - el token de sesión lleva el usuario y no sirve como ticket del canal
+  ---
+  duration_ms: 2.936604
+  type: 'test'
+  ...
+# Subtest: un token alterado no se verifica
+ok 185 - un token alterado no se verifica
+  ---
+  duration_ms: 0.372546
+  type: 'test'
+  ...
+# Subtest: resumir produce siempre el mismo hash para el mismo texto
+ok 186 - resumir produce siempre el mismo hash para el mismo texto
+  ---
+  duration_ms: 0.189583
+  type: 'test'
+  ...
+1..186
+# tests 186
+# suites 0
+# pass 186
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13639.57932
