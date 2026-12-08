@@ -1,0 +1,39 @@
+services:
+  base_datos:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: servigest
+      POSTGRES_USER: servigest
+      POSTGRES_PASSWORD: ${DB_CLAVE:-servigest_local}
+    volumes:
+      - datos_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U servigest -d servigest"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    depends_on:
+      base_datos:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://servigest:${DB_CLAVE:-servigest_local}@base_datos:5432/servigest
+      JWT_SECRETO: ${JWT_SECRETO:?defina JWT_SECRETO}
+      CORS_ORIGIN: http://localhost:8080
+      MOSTRAR_TOKEN_RECUPERACION: "false"
+      CARPETA_ADJUNTOS: /var/data/adjuntos
+    volumes:
+      - adjuntos:/var/data/adjuntos
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  datos_postgres:
+  adjuntos:
