@@ -1,0 +1,7 @@
+digraph A{rankdir=TB;node[shape=box,style="filled,rounded",fontname="Helvetica",fontsize=11];graph[nodesep=0.5,ranksep=0.6]
+subgraph cluster_f{label="Frontend (React 19 + Vite)";style=rounded;color="#14407a";
+ P[label="Páginas y rutas protegidas\n(react-router)",fillcolor="#e6eef9"];H[label="Hooks: useConsulta, useRetardo\nContextos: Sesión, Notificaciones",fillcolor="#e6eef9"];S[label="Servicios: api.js (fetch + JWT)\ntiempo_real.js (EventSource)",fillcolor="#e6eef9"];P->H->S;}
+subgraph cluster_b{label="Backend (Node 22 + Express 5)";style=rounded;color="#f08a00";
+ M[label="Middlewares: helmet, cors, rate-limit,\nautenticar, autorizar, errores",fillcolor="#fff1d6"];R[label="Routes",fillcolor="#fff1d6"];C[label="Controllers",fillcolor="#fff1d6"];V[label="Validators",fillcolor="#fff1d6"];SV[label="Services + dominio puro\n(maquina_estados, plazos, reglas_asignacion)",fillcolor="#fff1d6"];RP[label="Repositories (SQL parametrizado)",fillcolor="#fff1d6"];SSE[label="Canal SSE\n+ revisor de vencimientos",fillcolor="#fff1d6"];M->R->C->V->SV->RP;SV->SSE;}
+DB[label="PostgreSQL 16\nmigraciones + triggers + índices",shape=cylinder,fillcolor="#d9f3e4"];SW[label="Swagger UI /api/docs\n(OpenAPI 3)",fillcolor="#eceff3"];FS[label="Almacenamiento de adjuntos",shape=folder,fillcolor="#eceff3"]
+S->M[label="HTTPS / JSON"];SSE->S[label="SSE (ticket 60 s)",style=dashed];RP->DB;SV->FS;R->SW[style=dotted];}
