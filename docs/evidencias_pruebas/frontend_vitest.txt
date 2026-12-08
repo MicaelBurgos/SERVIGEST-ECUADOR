@@ -1,0 +1,14 @@
+
+ RUN  v3.2.7 /home/claude/servigest/frontend
+
+ ✓ src/pruebas/acceso.test.jsx (7 tests) 515ms
+ ✓ src/pruebas/componentes.test.jsx (10 tests) 126ms
+ ✓ src/pruebas/api.test.js (7 tests) 6ms
+ ✓ src/pruebas/validaciones.test.js (7 tests) 4ms
+ ✓ src/pruebas/formato.test.js (3 tests) 2ms
+
+ Test Files  5 passed (5)
+      Tests  34 passed (34)
+   Start at  16:31:04
+   Duration  2.90s (transform 166ms, setup 309ms, collect 299ms, tests 653ms, environment 987ms, prepare 199ms)
+
