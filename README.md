@@ -12,7 +12,7 @@ Equipo: Rodríguez Pin Francisco Javier, Burgos Terán Micael Donato, Nuques Mar
 | --- | --- |
 | `backend/` | API REST (Node 22, Express 5, PostgreSQL), migraciones, datos de prueba y pruebas |
 | `frontend/` | Aplicación React 19 con Vite, rutas protegidas y pruebas con Vitest |
-| `docs/` | Manuales, informe de pruebas, diagramas, guion del video y evidencias |
+| `docs/` | Manuales, informe de pruebas, diagramas, videos explicativos y evidencias |
 | `docker-compose.yml` | Despliegue de referencia con PostgreSQL, API y frontend |
 
 ## Requisitos
