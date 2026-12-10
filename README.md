@@ -87,5 +87,5 @@ cd frontend && npm test
 - [Despliegue](docs/despliegue.md)
 - [Manual de usuario por rol](docs/manual_usuario.md)
 - [Informe de pruebas](docs/informe_pruebas.md)
-- [Videos](docs/)
+- [Videos Explicativos](docs/Videos)
 - Diagramas en `docs/diagramas/`
